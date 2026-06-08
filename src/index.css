@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   THEME CSS VARIABLES — Light & Dark
+============================================= */
+:root {
+  /* light mode defaults */
+  --bg-base:        #f0f6fb;
+  --bg-surface:     #ffffff;
+  --bg-card:        #e8f2f9;
+  --text-primary:   #08141F;
+  --text-secondary: #2d4a5e;
+  --text-muted:     #4A5568;
+  --border-color:   rgba(8,20,31,0.08);
+  --shadow-color:   rgba(8,20,31,0.10);
+}
+
+.dark {
+  --bg-base:        #08141F;
+  --bg-surface:     #0d1f2e;
+  --bg-card:        rgba(14,28,43,0.7);
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --border-color:   rgba(255,255,255,0.07);
+  --shadow-color:   rgba(0,0,0,0.35);
+}
+
+/* =============================================
+   BASE STYLES — fix zoom, set proper scale
+============================================= */
+@layer base {
+  html {
+    font-size: 15px; /* ↓ from browser default 16px — fixes the "too zoomed in" feel */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased overflow-x-hidden;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Fix selection colours */
+    --tw-selection-bg: theme('colors.primary');
+    --tw-selection-color: #08141F;
+  }
+
+  ::selection {
+    background-color: #16C4E8;
+    color: #08141F;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-surface); }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: rgba(22,196,232,0.35);
+    transition: background 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(22,196,232,0.65);
+  }
+}
+
+/* =============================================
+   GLASSMORPHISM — dark mode
+============================================= */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+}
+
+.glass-panel-light {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+.glass-navbar {
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 12px var(--shadow-color);
+}
+
+/* Light mode glass overrides */
+:root:not(.dark) .glass-panel {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(22,196,232,0.15);
+  box-shadow: 0 4px 20px rgba(8,20,31,0.07);
+}
+
+:root:not(.dark) .glass-navbar {
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid rgba(22,196,232,0.12);
+}
+
+/* =============================================
+   SWIPER PAGINATION
+============================================= */
+.swiper-pagination-bullet {
+  background: #94a3b8;
+  opacity: 0.5;
+}
+.swiper-pagination-bullet-active {
+  background: #16C4E8;
+  opacity: 1;
+  width: 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.3s;
+}
+
+/* =============================================
+   AUDIO VISUALIZER BARS
+============================================= */
+.visualizer-bar {
+  width: 3px;
+  background-color: #16C4E8;
+  border-radius: 9999px;
+  animation: visualize 1.2s ease-in-out infinite alternate;
+}
+@keyframes visualize {
+  0%   { height: 4px; }
+  100% { height: 24px; }
+}
+
+/* =============================================
+   GLOW UTILITIES
+============================================= */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(22,196,232,0.18);
+}
+.glow-primary-hover:hover {
+  box-shadow: 0 0 28px rgba(22,196,232,0.32);
+}
+
+/* =============================================
+   HIDE SCROLLBAR
+============================================= */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =============================================
+   LIGHT MODE TEXT OVERRIDES
+============================================= */
+:root:not(.dark) .text-slate-100,
+:root:not(.dark) .text-slate-200 { color: #08141F !important; }
+:root:not(.dark) .text-slate-300 { color: #1e3446 !important; }
+:root:not(.dark) .text-slate-400 { color: #4A5568 !important; }
+:root:not(.dark) .text-slate-500 { color: #64748b !important; }
+:root:not(.dark) .text-white     { color: #08141F !important; }
+
+:root:not(.dark) .bg-navy-900  { background-color: #f0f6fb !important; }
+:root:not(.dark) .bg-navy-950  { background-color: #e4eef7 !important; }
+:root:not(.dark) .bg-white\/5  { background-color: rgba(8,20,31,0.04) !important; }
+:root:not(.dark) .bg-white\/10 { background-color: rgba(8,20,31,0.07) !important; }
+:root:not(.dark) .border-white\/5  { border-color: rgba(8,20,31,0.06) !important; }
+:root:not(.dark) .border-white\/10 { border-color: rgba(8,20,31,0.10) !important; }
+
+:root:not(.dark) .bg-navy-800   { background-color: #d6e8f5 !important; }
+:root:not(.dark) .border-slate-700 { border-color: #b8d0e3 !important; }
